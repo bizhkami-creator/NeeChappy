@@ -22,6 +22,8 @@
     <style name="Theme.GPTWake.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/brand_splash_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <!-- The foreground is white; this disc keeps it visible on the light splash background. -->
+        <item name="windowSplashScreenIconBackgroundColor">@color/brand_indigo</item>
         <item name="postSplashScreenTheme">@style/Theme.GPTWake</item>
     </style>
 
