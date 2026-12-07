@@ -37,7 +37,7 @@ Japanese recognition does more work while people are talking nearby, so it can u
 - Requirements: Android 12L or later, an arm64 phone, and the official ChatGPT app, signed in.
 - The APK is about 130 MB, because it contains the Japanese speech recognition model.
 - To update, install the new APK over the old one.
-- It installs as a separate app from the original GPTWake, so both can be installed. Do not let both listen at the same time; they would compete for the microphone.
+- It installs as a separate app from the original GPTWake, so both can be installed. Running both at the same time has not been tried, so let only one of them listen.
 
 ## Use
 
