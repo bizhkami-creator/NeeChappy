@@ -13,6 +13,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.desmond.gptwake.AudioProbe
 import com.desmond.gptwake.Cfg
+import com.desmond.gptwake.HeardLog
 import com.desmond.gptwake.L
 import com.desmond.gptwake.WakeController
 import com.desmond.gptwake.WakeService
@@ -33,6 +34,8 @@ data class WakeUiState(
     val counters: String,
     val events: List<String>,
     val evalMode: Boolean = false,
+    /** What the Japanese recognizer heard recently, newest first. Memory only; empty while off. */
+    val heard: List<String> = emptyList(),
 )
 
 /** Which setup step is still outstanding. Ordered; the banner offers the first unsatisfied one. */
@@ -100,6 +103,7 @@ fun rememberWakeUiState(): State<WakeUiState> {
                     counters = controller?.counters().orEmpty(),
                     events = recentEvents(),
                     evalMode = Cfg.evalMode,
+                    heard = HeardLog.snapshot(),
                 )
                 delay(700)
             }

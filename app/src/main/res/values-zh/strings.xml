@@ -47,6 +47,9 @@
     <string name="feedback_desc">识别到唤醒词后，在打开 ChatGPT 之前立即提示</string>
     <string name="feedback_sound">提示音</string>
     <string name="feedback_vibrate">振动</string>
+    <string name="heard_title">最近听到的内容</string>
+    <string name="heard_desc">显示日语模式最近识别到的内容，最多 10 条，最新的在前（✓ = 与唤醒词一致）。不会保存：关闭此项或应用结束后即清除。</string>
+    <string name="heard_switch">显示听到的内容</string>
 
     <string name="events_title">最近事件</string>
     <string name="channel_listening">唤醒词监听</string>

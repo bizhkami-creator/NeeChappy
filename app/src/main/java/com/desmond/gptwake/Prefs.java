@@ -46,4 +46,14 @@ public final class Prefs {
     public static void setWakeVibrate(Context c, boolean on) {
         sp(c).edit().putBoolean("wake_vibrate", on).apply();
     }
+
+    /** Show recently heard Japanese transcripts on screen (memory only, see HeardLog). Off by default. */
+    public static boolean heardLog(Context c) {
+        return sp(c).getBoolean("heard_log", false);
+    }
+
+    public static void setHeardLog(Context c, boolean on) {
+        sp(c).edit().putBoolean("heard_log", on).apply();
+        HeardLog.setEnabled(on);
+    }
 }

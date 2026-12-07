@@ -79,6 +79,7 @@ public final class WakeController implements AudioProbe.WakeListener, AudioState
             AudioStateMonitor.install(ctx);
             KwsEngine.customKeywordLine = WakeWordStore.keywordLine(ctx);
             KwsEngine.keywordsThreshold = WakeWordStore.threshold(ctx);
+            HeardLog.setEnabled(Prefs.heardLog(ctx));
             L.i("WAKEWORD phrase=" + WakeWordStore.phrase(ctx));
             AudioStateMonitor.setListener(this);
             AudioProbe.bind(kws, this);

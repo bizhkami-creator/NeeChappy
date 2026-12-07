@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
+import com.desmond.gptwake.HeardLog
 import com.desmond.gptwake.Prefs
 import com.desmond.gptwake.WakeLanguage
 import com.desmond.gptwake.WakeWordStore
@@ -58,6 +59,21 @@ class GptWakeScreenTest {
         compose.onNodeWithText("Vibration").performScrollTo().assertIsOff().performClick().assertIsOn()
         assertEquals(true, Prefs.wakeVibrate(app))
         snapshot("phone-wake-confirmation")
+    }
+
+    @Test
+    fun recentlyHeardIsOffByDefaultAndShowsTheListOnlyWhenOn() {
+        showScreen()
+        val app = RuntimeEnvironment.getApplication()
+        compose.onNodeWithText("Recently heard").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("heardList").assertDoesNotExist()
+        compose.onNodeWithText("Show what was heard").performScrollTo().assertIsOff()
+            .performClick().assertIsOn()
+        assertEquals(true, Prefs.heardLog(app))
+        compose.onNodeWithTag("heardList").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Show what was heard").performScrollTo().performClick().assertIsOff()
+        assertEquals(false, HeardLog.isEnabled())
+        compose.onNodeWithTag("heardList").assertDoesNotExist()
     }
 
     @Test

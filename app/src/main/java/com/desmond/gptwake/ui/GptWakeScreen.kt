@@ -187,6 +187,8 @@ private fun ScreenBody(
         TestModeCard()
     }
 
+    HeardCard(ui.heard)
+
     // Full width: these lines are long and monospaced.
     EventsCard(ui.events)
 
@@ -683,6 +685,38 @@ private fun PermissionRow(
                     )
                 )
             }
+        }
+    }
+}
+
+// ---------------------------------------------------------------- recently heard
+
+/**
+ * What the Japanese recognizer heard recently (NeeChappy). Off by default; the list lives in memory
+ * only and is cleared when switched off, see HeardLog.
+ */
+@Composable
+private fun HeardCard(heard: List<String>, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    var on by remember { mutableStateOf(Prefs.heardLog(context)) }
+
+    SectionCard(stringResource(R.string.heard_title), outlined = true, modifier = modifier) {
+        Text(
+            stringResource(R.string.heard_desc),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+        FeedbackSwitch(stringResource(R.string.heard_switch), on) {
+            on = it
+            Prefs.setHeardLog(context, it)
+        }
+        if (on) {
+            Text(
+                heard.joinToString("\n").ifEmpty { "—" },
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(top = 8.dp).fillMaxWidth().testTag("heardList"),
+            )
         }
     }
 }

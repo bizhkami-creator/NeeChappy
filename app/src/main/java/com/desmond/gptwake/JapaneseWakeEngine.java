@@ -151,6 +151,8 @@ final class JapaneseWakeEngine {
                 L.i("JA_ASR_STATS audioMs=" + samples.length * 1000L / SAMPLE_RATE
                         + " decodeMs=" + (System.nanoTime() - started) / 1_000_000L
                         + " matched=" + matched);
+                // On screen only, when the user turned it on (memory, last 10); see HeardLog.
+                HeardLog.add(transcript, matched);
                 // Do not write transcriptions of ambient conversations to the event log.
                 return matched ? expectedPhrase : null;
             } finally {

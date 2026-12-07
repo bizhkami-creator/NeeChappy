@@ -47,6 +47,9 @@
     <string name="feedback_desc">Right after the wake word is accepted, before ChatGPT opens</string>
     <string name="feedback_sound">Tone</string>
     <string name="feedback_vibrate">Vibration</string>
+    <string name="heard_title">Recently heard</string>
+    <string name="heard_desc">Shows up to 10 things the Japanese recognizer heard, newest first (✓ = matched the wake phrase). Nothing is saved: the list is cleared when you switch this off or the app stops.</string>
+    <string name="heard_switch">Show what was heard</string>
 
     <string name="events_title">Recent events</string>
     <string name="channel_listening">Wake word listening</string>
