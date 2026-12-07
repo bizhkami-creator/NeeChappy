@@ -80,8 +80,34 @@ public final class JapaneseText {
 
     public static boolean matches(String transcript, String phrase, String expectedReading) {
         if (transcript == null || surface(transcript).isEmpty()) return false;
-        return surface(transcript).equals(surface(phrase))
-                || (!expectedReading.isEmpty() && reading(transcript).equals(expectedReading));
+        if (surface(transcript).equals(surface(phrase))) return true;
+        if (expectedReading.isEmpty()) return false;
+        String heard = reading(transcript);
+        if (heard.equals(expectedReading)) return true;
+        // Local tuning (still whole-utterance, never substring): Moonshine Tiny often drops a
+        // leading "ねえ" and confuses voicing at the onset (チャッピー -> ジャッピー). Accept those
+        // only for cores of 3+ morae so short phrases stay strict.
+        String expectedCore = stripLeadingNee(expectedReading);
+        if (moraCount(expectedCore) < 3) return false;
+        return loose(stripLeadingNee(heard)).equals(loose(expectedCore));
+    }
+
+    /** Removes a leading "ねえ"/"ねぇ" interjection ("ねー" is already folded to "ねえ"). */
+    static String stripLeadingNee(String reading) {
+        if (reading.startsWith("ねえ") || reading.startsWith("ねぇ")) return reading.substring(2);
+        return reading;
+    }
+
+    /** Voicing- and small-vowel-insensitive form, used only by the tolerant match above. */
+    static String loose(String reading) {
+        String from = "がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽゔぁぃぅぇぉ";
+        String to   = "かきくけこさちつせそたちつてとはひふへほはひふへほうあいうえお";
+        StringBuilder result = new StringBuilder();
+        for (int c : reading.codePoints().toArray()) {
+            int i = c <= 0xFFFF ? from.indexOf((char) c) : -1;
+            result.appendCodePoint(i >= 0 ? to.charAt(i) : c);
+        }
+        return result.toString();
     }
 
     private JapaneseText() {}

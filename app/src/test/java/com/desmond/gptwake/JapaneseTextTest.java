@@ -45,4 +45,23 @@ public class JapaneseTextTest {
         assertTrue(JapaneseText.matches("あす", "明日", "あす"));
         assertFalse(JapaneseText.matches("あした", "明日", "あす"));
     }
+
+    @Test
+    public void tolerantMatchCoversObservedMoonshineVariants() {
+        String phrase = "ねえチャッピー";
+        String reading = JapaneseText.reading(phrase);
+        // Transcripts actually produced on device for "ねえチャッピー".
+        assertTrue(JapaneseText.matches("ねえチャッピー。", phrase, reading));
+        assertTrue(JapaneseText.matches("チャッピー。", phrase, reading));
+        assertTrue(JapaneseText.matches("チャッピー？", phrase, reading));
+        assertTrue(JapaneseText.matches("ジャッピー？", phrase, reading));
+        assertTrue(JapaneseText.matches("ねぇ、チャッピー", phrase, reading));
+        // Still whole-utterance only, and different words stay different.
+        assertFalse(JapaneseText.matches("チャッピーに聞いてみて", phrase, reading));
+        assertFalse(JapaneseText.matches("ハッピー", phrase, reading));
+        assertFalse(JapaneseText.matches("チャッピ", phrase, reading));
+        assertFalse(JapaneseText.matches("ねえ", phrase, reading));
+        // Short cores stay strict.
+        assertFalse(JapaneseText.matches("ねえね", "ねえ", JapaneseText.reading("ねえ")));
+    }
 }
