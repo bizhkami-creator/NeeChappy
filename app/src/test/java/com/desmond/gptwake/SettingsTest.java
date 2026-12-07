@@ -70,13 +70,13 @@ public class SettingsTest {
     }
 
     @Test
-    public void wakeFeedbackIsOffByDefaultAndAvailableBeforeUnlock() {
-        assertFalse(Prefs.wakeSound(context));
+    public void wakeToneIsOnAndVibrationOffByDefaultAndBothAvailableBeforeUnlock() {
+        assertTrue(Prefs.wakeSound(context));
         assertFalse(Prefs.wakeVibrate(context));
-        Prefs.setWakeSound(context, true);
+        Prefs.setWakeSound(context, false);
         Prefs.setWakeVibrate(context, true);
         Context lockedContext = context.createDeviceProtectedStorageContext();
-        assertTrue(Prefs.wakeSound(lockedContext));
+        assertFalse(Prefs.wakeSound(lockedContext));
         assertTrue(Prefs.wakeVibrate(lockedContext));
     }
 
@@ -110,9 +110,24 @@ public class SettingsTest {
         assertEquals("あす", stored.japaneseReading);
 
         WakeWordStore.reset(context);
-        assertEquals(WakeLanguage.ZH_EN, WakeWordStore.language(locked));
-        assertEquals(WakeWordStore.DEFAULT_LINE, WakeWordStore.read(locked).keywordLine);
-        assertEquals("", WakeWordStore.read(locked).japaneseReading);
+        assertEquals(WakeLanguage.JAPANESE, WakeWordStore.language(locked));
+        assertEquals(WakeWordStore.DEFAULT_PHRASE, WakeWordStore.read(locked).phrase);
+        assertEquals(WakeWordStore.DEFAULT_JAPANESE_READING, WakeWordStore.read(locked).japaneseReading);
+    }
+
+    @Test
+    public void defaultWakePhraseIsJapaneseNeeChappyWithItsReading() throws Exception {
+        var selection = WakeWordStore.read(context);
+        assertEquals(WakeLanguage.JAPANESE, selection.language);
+        assertEquals("ねえチャッピー", selection.phrase);
+        assertEquals(JapaneseText.reading(WakeWordStore.DEFAULT_PHRASE), selection.japaneseReading);
+        // The tokenizer accepts it as a Japanese phrase, and what it hears on device still matches.
+        var tokenizer = new WakeWordTokenizer();
+        tokenizer.load(context.getAssets());
+        var result = tokenizer.convert(WakeWordStore.DEFAULT_PHRASE, WakeLanguage.JAPANESE, "");
+        assertTrue(result.ok);
+        assertEquals(WakeWordStore.DEFAULT_JAPANESE_READING, result.readable);
+        assertTrue(JapaneseText.matches("チャッピー。", selection.phrase, selection.japaneseReading));
     }
 
     @Test

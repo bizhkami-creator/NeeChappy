@@ -32,6 +32,8 @@ val prepareJapaneseModels by tasks.registering(PrepareJapaneseModels::class) {
 }
 
 android {
+    // NeeChappy keeps GPTWake's source package, so upstream changes still apply cleanly. Only the
+    // installed application ID (below) is its own.
     namespace = "com.desmond.gptwake"
     // 37 is required by compose.ui 1.12.0-beta02, which material3 1.5.0-alpha24 depends on.
     // targetSdk deliberately stays at 36 — this is a compile-time requirement, not a
@@ -39,11 +41,13 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.desmond.gptwake"
+        // NeeChappy's own ID, so it installs next to GPTWake. Never change it: Android installs an
+        // update only over the same ID and signing key.
+        applicationId = "io.github.poolavii.neechappy"
         minSdk = 32
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1.0"
+        versionCode = 1
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters += "arm64-v8a"
@@ -92,8 +96,8 @@ android {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Deliberately left unsigned. CI signs with apksigner using the release keystore held
-            // in repository secrets, so no signing material ever lives in this repo.
+            // Deliberately left unsigned. The release APK is signed outside the build with zipalign
+            // and apksigner, so no signing material ever lives in this repo.
         }
     }
 

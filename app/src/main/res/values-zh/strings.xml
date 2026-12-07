@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">GPTWake</string>
+    <string name="app_name">NeeChappy</string>
     <string name="tagline">离线唤醒词 · 呼出 ChatGPT 语音</string>
 
     <string name="status_title">状态</string>
@@ -27,7 +27,7 @@
     <string name="permissions_title">权限</string>
     <string name="setup_title">设置</string>
     <string name="setup_incomplete_title">还差几步就能用了</string>
-    <string name="setup_incomplete_body">GPTWake 需要下面这些权限才能在锁屏和熄屏状态下工作。</string>
+    <string name="setup_incomplete_body">NeeChappy 需要下面这些设置，才能在听到唤醒词后打开 ChatGPT。</string>
     <string name="action_continue">继续设置</string>
 
     <string name="perm_mic">麦克风</string>
@@ -51,9 +51,18 @@
     <string name="heard_desc">显示日语模式最近识别到的内容，最多 10 条，最新的在前（✓ = 与唤醒词一致）。不会保存：关闭此项或应用结束后即清除。</string>
     <string name="heard_switch">显示听到的内容</string>
 
+    <string name="about_title">关于</string>
+    <string name="about_independent">由个人独立开发，与 OpenAI 无关，也未获得 OpenAI 的认可或赞助。</string>
+    <string name="about_based_on">基于 Huixiaqing Liu 的 GPTWake（Apache-2.0）修改而成。</string>
+    <string name="about_licenses">源代码采用 Apache-2.0。日语语音识别模型采用 Moonshine AI Community License，不属于 Apache-2.0。</string>
+    <string name="about_contact">问题和故障报告请提交到 GitHub Issues。会尽力回应，但不保证回复或修复。</string>
+    <string name="about_issues">Issues</string>
+    <string name="about_source">源代码</string>
+    <string name="about_upstream">原应用 GPTWake</string>
+
     <string name="events_title">最近事件</string>
     <string name="channel_listening">唤醒词监听</string>
-    <string name="notification_listening">GPTWake 正在监听唤醒词</string>
+    <string name="notification_listening">NeeChappy 正在监听唤醒词</string>
     <string name="privacy_note">唤醒词识别全部在本机完成，不上传任何音频</string>
 
     <!-- 状态文案 -->

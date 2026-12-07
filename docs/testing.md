@@ -76,7 +76,7 @@ device identifiers, screenshots, raw logcat or local recordings.
 For a debug build, configure Japanese through the UI or the existing adb receiver:
 
 ```bash
-adb shell am broadcast -a com.desmond.gptwake.CTRL -p com.desmond.gptwake \
+adb shell am broadcast -a com.desmond.gptwake.CTRL -p io.github.poolavii.neechappy \
   --es cmd set_wakeword --es language ja --es phrase もしもしアシスタント
 ```
 

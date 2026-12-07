@@ -12,7 +12,8 @@ import android.os.VibratorManager;
 
 /**
  * Optional "heard you" cue, given the moment a wake phrase is accepted and before the microphone
- * is handed to ChatGPT. Both the tone and the vibration are off by default (see {@link Prefs}).
+ * is handed to ChatGPT. In NeeChappy the tone is on and the vibration off by default (see
+ * {@link Prefs}).
  * The tone is synthesized (no asset) and ends in about 0.3 s, well before ChatGPT opens its
  * microphone, so ChatGPT does not pick it up.
  */

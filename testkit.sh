@@ -2,14 +2,15 @@
 # 唤醒词 / 功耗测试助手
 # Override if you have more than one device attached (e.g. wireless adb uses a different serial).
 export ANDROID_SERIAL=${ANDROID_SERIAL:-HA2FANPD}
-PKG=com.desmond.gptwake
+# NeeChappy: the installed application ID; classes keep the com.desmond.gptwake package.
+PKG=io.github.poolavii.neechappy
 OUT=$(cd "$(dirname "$0")" && pwd)/measurements
 B() { adb shell am broadcast -a com.desmond.gptwake.CTRL --es cmd "$@" -p $PKG >/dev/null 2>&1; }
 S() { adb shell sleep "$1"; }
 
 case "$1" in
   arm)
-    adb shell am start -n $PKG/.MainActivity >/dev/null 2>&1; S 3
+    adb shell am start -n $PKG/com.desmond.gptwake.MainActivity >/dev/null 2>&1; S 3
     adb shell input keyevent 3
     B shim_fgs; S 8
     B eval_mode --ez on true

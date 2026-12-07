@@ -67,6 +67,9 @@ public class MeasureTest {
         });
         try {
             WakeWordStore.reset(context);
+            // A Chinese/English phrase saved before languages existed (no "language" key).
+            preferences.edit().putString("phrase", WakeWordStore.DEFAULT_ZH_EN_PHRASE)
+                    .putString("line", WakeWordStore.DEFAULT_LINE).commit();
             Measure.start(context, "legacy", "test", null);
             Measure.end("done");
             preferences.edit().putString("language", "ja").putString("phrase", "こんにちは")

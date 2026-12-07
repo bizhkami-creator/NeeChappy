@@ -22,7 +22,7 @@ public class WakeWordTokenizerTest {
     @Test
     public void defaultPhraseMatchesBundledTokens() {
         assertEquals(WakeWordStore.DEFAULT_LINE,
-                tokenizer.convert(WakeWordStore.DEFAULT_PHRASE).keywordLine);
+                tokenizer.convert(WakeWordStore.DEFAULT_ZH_EN_PHRASE).keywordLine);
     }
 
     @Test

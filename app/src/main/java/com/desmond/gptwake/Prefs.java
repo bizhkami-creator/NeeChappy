@@ -29,9 +29,9 @@ public final class Prefs {
         sp(c).edit().putBoolean("listening_enabled", enabled).apply();
     }
 
-    /** Play a short tone when a wake phrase is accepted. Off by default. */
+    /** Play a short tone when a wake phrase is accepted. On by default in NeeChappy. */
     public static boolean wakeSound(Context c) {
-        return sp(c).getBoolean("wake_sound", false);
+        return sp(c).getBoolean("wake_sound", true);
     }
 
     public static void setWakeSound(Context c, boolean on) {

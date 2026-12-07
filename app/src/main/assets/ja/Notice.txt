@@ -2,7 +2,8 @@ Japanese speech recognition: Powered by Moonshine AI.
 This Moonshine AI Model is licensed under the Moonshine AI Community License,
 Copyright © Moonshine AI Ltd. All Rights Reserved.
 The full model license is in LICENSE in this directory. The Japanese model
-weights are not covered by GPTWake's Apache-2.0 source-code license.
+weights are not covered by the Apache-2.0 source-code license of NeeChappy
+(or of GPTWake, the app it is based on).
 
 Model: sherpa-onnx-moonshine-tiny-ja-quantized-2026-02-27
 Source: https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">GPTWake</string>
-    <string name="tagline">Offline wake word · opens ChatGPT voice</string>
+    <string name="app_name">NeeChappy</string>
+    <string name="tagline">Offline wake phrase that opens voice mode in the ChatGPT app</string>
 
     <string name="status_title">Status</string>
     <string name="action_start">Start</string>
@@ -27,7 +27,7 @@
     <string name="permissions_title">Permissions</string>
     <string name="setup_title">Setup</string>
     <string name="setup_incomplete_title">A few more steps to go</string>
-    <string name="setup_incomplete_body">GPTWake needs the permissions below to work on the lock screen and with the screen off.</string>
+    <string name="setup_incomplete_body">NeeChappy needs the settings below to open ChatGPT when it hears the wake word.</string>
     <string name="action_continue">Continue setup</string>
 
     <string name="perm_mic">Microphone</string>
@@ -51,9 +51,18 @@
     <string name="heard_desc">Shows up to 10 things the Japanese recognizer heard, newest first (✓ = matched the wake phrase). Nothing is saved: the list is cleared when you switch this off or the app stops.</string>
     <string name="heard_switch">Show what was heard</string>
 
+    <string name="about_title">About</string>
+    <string name="about_independent">Made independently by an individual. Not affiliated with, endorsed or sponsored by OpenAI.</string>
+    <string name="about_based_on">Based on GPTWake by Huixiaqing Liu (Apache-2.0), with changes.</string>
+    <string name="about_licenses">Source code: Apache-2.0. The Japanese speech recognition model is under the Moonshine AI Community License, not Apache-2.0.</string>
+    <string name="about_contact">Questions and problem reports go to GitHub Issues. I answer as far as I can, but cannot promise a reply or a fix.</string>
+    <string name="about_issues">Issues</string>
+    <string name="about_source">Source code</string>
+    <string name="about_upstream">GPTWake (original)</string>
+
     <string name="events_title">Recent events</string>
     <string name="channel_listening">Wake word listening</string>
-    <string name="notification_listening">GPTWake is listening for the wake word</string>
+    <string name="notification_listening">NeeChappy is listening for the wake word</string>
     <string name="privacy_note">Wake word detection runs entirely on this device; no audio is uploaded</string>
 
     <!-- Status labels -->

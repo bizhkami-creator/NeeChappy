@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">GPTWake</string>
-    <string name="tagline">オフラインのウェイクワードで ChatGPT 音声を起動</string>
+    <string name="app_name">ねぇチャッピー</string>
+    <string name="tagline">端末の中で呼びかけを聞き取り、ChatGPT のアプリの音声モードを開きます</string>
     <string name="status_title">状態</string>
     <string name="action_start">開始</string>
     <string name="action_stop">停止</string>
@@ -23,7 +23,7 @@
     <string name="permissions_title">権限</string>
     <string name="setup_title">設定</string>
     <string name="setup_incomplete_title">設定を完了してください</string>
-    <string name="setup_incomplete_body">ロック中や画面消灯中に動作するには、以下の権限が必要です。</string>
+    <string name="setup_incomplete_body">呼びかけを聞いて ChatGPT を開くには、以下の設定が必要です。</string>
     <string name="action_continue">設定を続ける</string>
     <string name="perm_mic">マイク</string>
     <string name="perm_mic_why">ウェイクワードを検出します。音声は端末から送信されません</string>
@@ -44,9 +44,18 @@
     <string name="heard_title">最近聞こえた言葉</string>
     <string name="heard_desc">日本語モードで聞き取った言葉を、新しい順に10件まで表示します（✓＝ウェイクワードと一致）。保存はしません。切るか、アプリが終わると消えます。</string>
     <string name="heard_switch">聞こえた言葉を表示する</string>
+
+    <string name="about_title">このアプリについて</string>
+    <string name="about_independent">OpenAI とは関係のない、個人が作ったソフトです。</string>
+    <string name="about_based_on">Huixiaqing Liu さんの GPTWake（Apache-2.0）を変えて作りました。</string>
+    <string name="about_licenses">ソースコードは Apache-2.0 です。日本語の音声認識のモデルは Moonshine AI Community License で、Apache-2.0 ではありません。</string>
+    <string name="about_contact">問い合わせや不具合の報告は、GitHub の Issue で受けます。できる範囲で応えますが、返事も直すことも約束できません。</string>
+    <string name="about_issues">Issue</string>
+    <string name="about_source">ソースコード</string>
+    <string name="about_upstream">元のアプリ GPTWake</string>
     <string name="events_title">最近のイベント</string>
     <string name="channel_listening">ウェイクワードの待ち受け</string>
-    <string name="notification_listening">GPTWake がウェイクワードを待ち受け中</string>
+    <string name="notification_listening">ねぇチャッピーがウェイクワードを待ち受け中</string>
     <string name="privacy_note">音声認識はすべてこの端末で行われます。音声はアップロードされません</string>
     <string name="status_listening">待ち受け中</string>
     <string name="status_listening_test">待ち受け中（テストモード）</string>

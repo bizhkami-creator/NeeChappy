@@ -50,15 +50,40 @@ class GptWakeScreenTest {
     }
 
     @Test
-    fun wakeConfirmationIsOffByDefaultAndTheWholeRowToggles() {
+    fun wakeConfirmationDefaultsToToneOnlyAndTheWholeRowToggles() {
         showScreen()
         val app = RuntimeEnvironment.getApplication()
         compose.onNodeWithText("Wake confirmation").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Tone").performScrollTo().assertIsOff().performClick().assertIsOn()
-        assertEquals(true, Prefs.wakeSound(app))
+        compose.onNodeWithText("Tone").performScrollTo().assertIsOn().performClick().assertIsOff()
+        assertEquals(false, Prefs.wakeSound(app))
         compose.onNodeWithText("Vibration").performScrollTo().assertIsOff().performClick().assertIsOn()
         assertEquals(true, Prefs.wakeVibrate(app))
         snapshot("phone-wake-confirmation")
+    }
+
+    @Test
+    fun aboutShowsIndependenceUpstreamMoonshineAndWhereToAsk() {
+        showScreen()
+        compose.onNodeWithText("About").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(
+            "Made independently by an individual. Not affiliated with, endorsed or sponsored by OpenAI."
+        ).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Based on GPTWake by Huixiaqing Liu (Apache-2.0), with changes.")
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Powered by Moonshine AI").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Issues").performScrollTo().assertIsDisplayed()
+        snapshot("phone-about")
+    }
+
+    @Test
+    @Config(qualifiers = "ja-rJP-w360dp-h740dp-mdpi")
+    fun japaneseAboutSaysItIsNotAffiliatedWithOpenAi() {
+        showScreen()
+        compose.onNodeWithText("このアプリについて").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("OpenAI とは関係のない、個人が作ったソフトです。")
+            .performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Powered by Moonshine AI").performScrollTo().assertIsDisplayed()
+        snapshot("japanese-about")
     }
 
     @Test
@@ -129,10 +154,14 @@ class GptWakeScreenTest {
             assertEquals("もしもし", WakeWordStore.phrase(context))
             assertEquals("もしもし", WakeWordStore.read(context).japaneseReading)
         }
+        compose.onNodeWithTag("wakeLanguage-zh-en").performScrollTo().performClick()
         compose.onNodeWithText("Reset to default").performScrollTo().performClick()
-        compose.onNodeWithTag("wakeLanguage-zh-en").assertIsSelected()
-        compose.onNodeWithText("Sensitivity").performScrollTo().assertIsDisplayed()
-        compose.runOnIdle { assertEquals(WakeLanguage.ZH_EN, WakeWordStore.language(context)) }
+        compose.onNodeWithTag("wakeLanguage-ja").assertIsSelected()
+        compose.onNodeWithText("Japanese phrase matching").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle {
+            assertEquals(WakeLanguage.JAPANESE, WakeWordStore.language(context))
+            assertEquals("ねえチャッピー", WakeWordStore.phrase(context))
+        }
     }
 
     @Test

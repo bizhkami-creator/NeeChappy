@@ -35,7 +35,7 @@ public final class KwsEngine {
     private volatile OnlineStream stream;
     private volatile JapaneseWakeEngine japanese;
     private WakeWordStore.Selection selection = new WakeWordStore.Selection(
-            WakeLanguage.ZH_EN, WakeWordStore.DEFAULT_PHRASE, WakeWordStore.DEFAULT_LINE, "");
+            WakeLanguage.ZH_EN, WakeWordStore.DEFAULT_ZH_EN_PHRASE, WakeWordStore.DEFAULT_LINE, "");
     /** Custom keyword line; when set it is passed to createStream() instead of keywords.txt. */
     public static volatile String customKeywordLine;
 

@@ -7,7 +7,14 @@ import java.util.Map;
 /** Persisted wake phrase, kept in device-protected storage so it survives Direct Boot. */
 public final class WakeWordStore {
 
-    public static final String DEFAULT_PHRASE = "芝麻开门";
+    // NeeChappy: the default wake phrase is the Japanese "ねえチャッピー" (GPTWake's default was the
+    // Chinese/English "芝麻开门", which is still the default keyword line for Chinese/English).
+    public static final WakeLanguage DEFAULT_LANGUAGE = WakeLanguage.JAPANESE;
+    public static final String DEFAULT_PHRASE = "ねえチャッピー";
+    /** JapaneseText.reading(DEFAULT_PHRASE); a test keeps the two in step. */
+    public static final String DEFAULT_JAPANESE_READING = "ねえちゃっぴい";
+    /** The Chinese/English phrase that DEFAULT_LINE spells. */
+    public static final String DEFAULT_ZH_EN_PHRASE = "芝麻开门";
     /** Matches assets/kws/keywords.txt, used when nothing custom is stored. */
     public static final String DEFAULT_LINE = "zh ī m á k āi m én @芝麻开门";
 
@@ -33,9 +40,13 @@ public final class WakeWordStore {
 
     public static Selection read(Context c) {
         Map<String, ?> values = sp(c).getAll();
-        return new Selection(WakeLanguage.fromId(string(values, "language", "zh-en")),
+        // Nothing stored yet (or after a reset) means the default Japanese phrase and its reading.
+        // A phrase stored without a language is a Chinese/English setting from before languages.
+        boolean stored = values.get("phrase") instanceof String;
+        String language = string(values, "language", stored ? WakeLanguage.ZH_EN.id : DEFAULT_LANGUAGE.id);
+        return new Selection(WakeLanguage.fromId(language),
                 string(values, "phrase", DEFAULT_PHRASE), string(values, "line", DEFAULT_LINE),
-                string(values, "japanese_reading", ""));
+                string(values, "japanese_reading", stored ? "" : DEFAULT_JAPANESE_READING));
     }
 
     private static String string(Map<String, ?> values, String key, String fallback) {

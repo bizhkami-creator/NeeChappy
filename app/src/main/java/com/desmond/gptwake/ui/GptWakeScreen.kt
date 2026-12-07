@@ -1,5 +1,7 @@
 package com.desmond.gptwake.ui
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -191,6 +193,8 @@ private fun ScreenBody(
 
     // Full width: these lines are long and monospaced.
     EventsCard(ui.events)
+
+    AboutCard()
 
     Text(
         stringResource(R.string.privacy_note),
@@ -449,7 +453,7 @@ private fun WakeWordCard(
             TextButton({
                 typed = ""
                 reading = ""
-                languageId = WakeLanguage.ZH_EN.id
+                languageId = WakeWordStore.DEFAULT_LANGUAGE.id
                 onReset()
             }) { Text(stringResource(R.string.action_reset)) }
 
@@ -576,7 +580,7 @@ private fun PermissionsCard(
     }
 }
 
-/** Optional tone and vibration when a wake phrase is accepted. Both are off by default. */
+/** Optional tone and vibration when a wake phrase is accepted. Tone on, vibration off by default. */
 @Composable
 private fun FeedbackCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
@@ -741,6 +745,78 @@ private fun EventsCard(events: List<String>, modifier: Modifier = Modifier) {
                 .verticalScroll(rememberScrollState())
                 .horizontalScroll(rememberScrollState()),
         )
+    }
+}
+
+// ---------------------------------------------------------------- about (NeeChappy)
+
+private const val ISSUES_URL = "https://github.com/poola-vii/NeeChappy/issues"
+private const val SOURCE_URL = "https://github.com/poola-vii/NeeChappy"
+private const val UPSTREAM_URL = "https://github.com/suddenBook/GPTWake"
+
+/**
+ * Name and version, that this is an independent app not affiliated with OpenAI, the original app it
+ * is based on, the Moonshine AI attribution its Japanese model's license asks for, and where to ask.
+ */
+@Composable
+private fun AboutCard(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val version = remember {
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }
+            .getOrNull().orEmpty()
+    }
+    val open: (String) -> Unit = { url ->
+        runCatching {
+            context.startActivity(
+                Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
+    }
+
+    SectionCard(stringResource(R.string.about_title), outlined = true, modifier = modifier) {
+        Text(
+            listOf(stringResource(R.string.app_name), version).filter { it.isNotEmpty() }
+                .joinToString(" "),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+        Text(
+            stringResource(R.string.about_independent),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+        Text(
+            stringResource(R.string.about_based_on),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 8.dp),
+        )
+        Text(
+            "Powered by Moonshine AI",
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.primary,
+            modifier = Modifier.padding(top = 12.dp),
+        )
+        Text(
+            stringResource(R.string.about_licenses),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 4.dp),
+        )
+        Text(
+            stringResource(R.string.about_contact),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 12.dp),
+        )
+        FlowRow(
+            Modifier.fillMaxWidth().padding(top = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            TextButton({ open(ISSUES_URL) }) { Text(stringResource(R.string.about_issues)) }
+            TextButton({ open(SOURCE_URL) }) { Text(stringResource(R.string.about_source)) }
+            TextButton({ open(UPSTREAM_URL) }) { Text(stringResource(R.string.about_upstream)) }
+        }
     }
 }
 

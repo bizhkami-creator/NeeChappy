@@ -62,7 +62,7 @@ public class NativeJapaneseTest {
             engine.newStream();
             assertEquals(japanese.phrase, feed(engine, wave("call-assistant.wav")));
             engine.configure(new WakeWordStore.Selection(WakeLanguage.ZH_EN,
-                    WakeWordStore.DEFAULT_PHRASE, WakeWordStore.DEFAULT_LINE, ""));
+                    WakeWordStore.DEFAULT_ZH_EN_PHRASE, WakeWordStore.DEFAULT_LINE, ""));
             engine.load(models);
             engine.newStream();
             assertTrue(engine.isLoaded());
