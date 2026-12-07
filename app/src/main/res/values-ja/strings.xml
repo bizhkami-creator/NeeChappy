@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for NeeChappy by poola-vii, 2026. Original: GPTWake by Huixiaqing Liu (Apache-2.0). See NOTICE. -->
 <resources>
     <string name="app_name">ねぇチャッピー</string>
     <string name="tagline">端末の中で呼びかけを聞き取り、ChatGPT のアプリの音声モードを開きます</string>

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Modified for NeeChappy by poola-vii, 2026. Original: GPTWake by Huixiaqing Liu (Apache-2.0). See NOTICE. -->
 <resources>
     <string name="app_name">NeeChappy</string>
     <string name="tagline">离线唤醒词 · 呼出 ChatGPT 语音</string>

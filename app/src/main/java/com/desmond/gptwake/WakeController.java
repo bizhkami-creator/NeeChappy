@@ -1,3 +1,4 @@
+// Modified for NeeChappy by poola-vii, 2026. Original: GPTWake by Huixiaqing Liu (Apache-2.0). See NOTICE.
 package com.desmond.gptwake;
 
 import android.content.Context;

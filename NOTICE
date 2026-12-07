@@ -1,0 +1,69 @@
+NeeChappy (ねぇチャッピー)
+Copyright 2026 poola-vii
+
+NeeChappy is a modified version of GPTWake v1.1.0
+(https://github.com/suddenBook/GPTWake, commit 2e31652), written by
+Huixiaqing Liu (suddenBook) and licensed under the Apache License,
+Version 2.0. NeeChappy is distributed under the same license; the full
+text is in LICENSE.
+
+NeeChappy is independent software made by an individual. It is not
+affiliated with, endorsed or sponsored by OpenAI. ChatGPT and OpenAI are
+trademarks of OpenAI.
+
+
+Changes from GPTWake
+--------------------
+
+The first commit of this repository ("Import GPTWake v1.1.0 from
+suddenBook/GPTWake") is GPTWake v1.1.0 byte for byte. Every later commit is
+a change made for NeeChappy, and each changed source file carries a line
+saying so. In summary:
+
+- Opening voice mode on current ChatGPT: the chat.com voice deeplink carries
+  the extra that ChatGPT's own "Voice" launcher shortcut uses, and it is
+  opened at once when the direct component cannot be launched.
+  (Also offered to GPTWake as https://github.com/suddenBook/GPTWake/pull/4.)
+- Optional tone and vibration when the wake phrase is accepted; in NeeChappy
+  the tone is on and the vibration off by default.
+  (Also offered to GPTWake as https://github.com/suddenBook/GPTWake/pull/5.)
+- Japanese matching accepts the usual Moonshine variants of a phrase: a
+  missing leading "ねえ" and voicing or small-vowel differences, for phrases
+  whose core has 3 or more morae. Matching is still whole-utterance.
+- An optional "Recently heard" list of Japanese transcripts, off by default,
+  kept in memory only.
+- Name, application ID (io.github.poolavii.neechappy), version, launcher
+  icon, default wake phrase ("ねえチャッピー"), an About card, and setup
+  text that no longer claims lock-screen operation.
+- Documentation: new README.md (Japanese) and README.en.md; GPTWake's README
+  moved to docs/GPTWake-README.md and its release notes to
+  docs/gptwake-releases/; notes added to docs/japanese.md; the full
+  Apache-2.0 text in LICENSE (GPTWake's LICENSE held only the short notice).
+- Build: GPTWake's GitHub release workflow removed (it needs signing secrets
+  this repository does not hold); tools/sign-release.sh added; testkit.sh
+  and docs/testing.md point at the new application ID.
+
+
+Third-party components
+----------------------
+
+- sherpa-onnx v1.13.4 (https://github.com/k2-fsa/sherpa-onnx), Apache-2.0.
+  The Java classes and native libraries in app/libs and app/src/main/jniLibs
+  come from its Android release. License: third_party/sherpa-onnx/v1.13.4/LICENSE
+- Chinese/English keyword-spotting model
+  sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20 and the en.phone dictionary,
+  from sherpa-onnx releases (app/src/main/assets/kws). Check their upstream
+  terms before redistributing them separately.
+- Japanese speech recognition: Powered by Moonshine AI.
+  Moonshine Tiny Japanese (sherpa-onnx-moonshine-tiny-ja-quantized-2026-02-27).
+  Its weights are licensed under the Moonshine AI Community License, NOT under
+  Apache-2.0. Copyright © Moonshine AI Ltd. All Rights Reserved. The
+  agreement and its attribution notice are in app/src/main/assets/ja/LICENSE
+  and app/src/main/assets/ja/Notice.txt, and are packaged in the APK. The
+  weights are not in this repository; the build downloads them and checks
+  pinned SHA-256 hashes (tools/fetch-japanese-deps.sh).
+- Silero VAD (https://github.com/snakers4/silero-vad), MIT License.
+  app/src/main/assets/ja/LICENSE-silero.txt
+- Kuromoji 0.9.0 with IPADIC (https://github.com/atilika/kuromoji),
+  Apache-2.0; the IPADIC notices are kept in the APK's META-INF resources.
+- AndroidX and Jetpack Compose libraries, Apache-2.0.

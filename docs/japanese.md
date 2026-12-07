@@ -1,5 +1,15 @@
 # Japanese wake phrases
 
+> **NeeChappy changes** (this file otherwise describes GPTWake v1.1.0):
+> - The default wake phrase is the Japanese `ねえチャッピー`, not `芝麻开门`.
+> - Matching (step 6 below) is still whole-utterance and never substring, but for phrases whose
+>   core has 3 or more morae it also ignores a leading `ねえ`/`ねぇ` and voicing and small-vowel
+>   differences. With strict matching, `ねえチャッピー` matched 0 of 10 spoken tries on an Xperia
+>   (Android 15), because Moonshine Tiny returned `チャッピー。` or `ジャッピー？`. See
+>   `JapaneseText.matches` and `JapaneseTextTest`.
+> - An optional "Recently heard" card, off by default, shows the last 10 transcripts in memory
+>   only. They are still never written to logcat, the event log or disk.
+
 ## Model choice
 
 The original `sherpa-onnx-kws-zipformer-zh-en-3M-2025-12-20` is a Chinese/English

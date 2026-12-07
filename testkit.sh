@@ -1,4 +1,5 @@
 #!/bin/bash
+# Modified for NeeChappy by poola-vii, 2026. Original: GPTWake by Huixiaqing Liu (Apache-2.0). See NOTICE.
 # 唤醒词 / 功耗测试助手
 # Override if you have more than one device attached (e.g. wireless adb uses a different serial).
 export ANDROID_SERIAL=${ANDROID_SERIAL:-HA2FANPD}

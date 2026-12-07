@@ -1,3 +1,4 @@
+// Added for NeeChappy by poola-vii, 2026 (Apache-2.0). See NOTICE.
 package com.desmond.gptwake;
 
 import static org.junit.Assert.*;
