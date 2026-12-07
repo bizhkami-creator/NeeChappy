@@ -30,8 +30,8 @@ Japanese recognition does more work while people are talking nearby, so it can u
 
 ## Install
 
-1. On the phone, open [Releases](https://github.com/poola-vii/NeeChappy/releases) in a browser and download `NeeChappy-1.0.0.apk`.
-2. Open the downloaded APK. If Android asks, allow that browser to install unknown apps.
+1. On the phone, open [Releases](https://github.com/poola-vii/NeeChappy/releases) in a browser and download `NeeChappy-1.0.0.apk`. Chrome may warn that the file might be harmful. Choose to download it anyway.
+2. Open the downloaded APK. If Android asks, go to Settings and allow that browser to install unknown apps. If the install screen does not come back, open the APK again.
 3. To check the file, compare its SHA-256 with the value on the Releases page.
 
 - Requirements: Android 12L or later, an arm64 phone, and the official ChatGPT app, signed in.

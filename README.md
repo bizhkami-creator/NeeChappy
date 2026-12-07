@@ -30,8 +30,8 @@ English: [README.en.md](README.en.md)
 
 ## 入れ方
 
-1. スマホのブラウザで [Releases](https://github.com/poola-vii/NeeChappy/releases) を開き、`NeeChappy-1.0.0.apk` を落とします。
-2. 落とした APK を開きます。「不明なアプリのインストール」を求められたら、そのブラウザに許可します。
+1. スマホのブラウザで [Releases](https://github.com/poola-vii/NeeChappy/releases) を開き、`NeeChappy-1.0.0.apk` を落とします。Chrome では「有害なファイルの可能性があります」と出ることがあります。「ダウンロードを続行」を押してください。
+2. 落とした APK を開きます。「不明なアプリのインストール」を求められたら、「設定」から、そのブラウザに「この提供元のアプリを許可」をオンにします。戻ってもインストールの画面が出ないときは、もう一度 APK を開いてください。
 3. 本物かを確かめたいときは、APK の SHA-256 を Releases のページに書いた値と比べてください。
 
 - 要るもの: Android 12L 以上、arm64 のスマホ、ChatGPT の公式アプリ（ログイン済み）。
