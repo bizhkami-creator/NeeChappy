@@ -14,7 +14,7 @@ NeeChappy is an Android app that opens voice mode in the ChatGPT app when you sa
 - If you call it while the screen is off, ChatGPT opens, but voice mode starts only when you turn the screen on. NeeChappy waits 7 seconds, then goes back to listening.
 - It has not been tried on a phone with a secure screen lock (PIN, pattern, fingerprint and so on).
 - It opens voice mode through internal, undocumented behavior of the ChatGPT app. A ChatGPT update may break it.
-- It has been checked only on an Xperia (Android 15) with ChatGPT 1.2026.328.
+- It has been checked only on an Xperia (Android 15) with ChatGPT 1.2026.328 and 1.2026.335.
 - **Removing your screen lock is not recommended.** Without it, anyone who picks up the phone can see everything on it.
 
 ## What it does
