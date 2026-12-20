@@ -25,7 +25,7 @@ public final class DiagnosticsActivity extends Activity {
     private TextView health, output, status;
     private ProgressBar meter;
     private String report = "";
-    private int memory;
+    private long memory;
     private long nextMemory;
 
     @Override public void onCreate(Bundle state) {
