@@ -1,3 +1,4 @@
+// Modified for Android 10 compatibility (API 29).
 // Added for NeeChappy by poola-vii, 2026 (Apache-2.0). See NOTICE.
 package com.desmond.gptwake;
 
@@ -36,6 +37,7 @@ public final class WakeFeedback {
     }
 
     private static Vibrator vibrator(Context c) {
+        if (Build.VERSION.SDK_INT < 31) return c.getSystemService(Vibrator.class);
         VibratorManager manager = c.getSystemService(VibratorManager.class);
         return manager == null ? null : manager.getDefaultVibrator();
     }
