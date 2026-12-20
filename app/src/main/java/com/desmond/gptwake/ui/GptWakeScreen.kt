@@ -158,6 +158,10 @@ private fun ScreenBody(
     }
 
     StatusCard(ui = ui, phrase = selection.phrase, compact = compact, onToggle = onToggleService)
+    // Android 10 diagnostic tools
+    Button(onClick = { context.startActivity(android.content.Intent(context, com.desmond.gptwake.DiagnosticsActivity::class.java)) }) {
+        Text("音声診断・個別テスト")
+    }
 
     if (wide) {
         // IntrinsicSize.Max fixes the row to the taller column, then the last card in each column

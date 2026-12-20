@@ -27,6 +27,8 @@
         android:localeConfig="@xml/locales_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.GPTWake">
+        <!-- Android 10 diagnostics, private to this application. -->
+        <activity android:name=".DiagnosticsActivity" android:exported="false" />
 
         <activity
             android:name=".MainActivity"

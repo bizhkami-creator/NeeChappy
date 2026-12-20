@@ -1,3 +1,4 @@
+// Modified for on-device voice diagnostics v0.2.
 // Modified for NeeChappy by poola-vii, 2026. Original: GPTWake by Huixiaqing Liu (Apache-2.0). See NOTICE.
 package com.desmond.gptwake;
 
@@ -47,7 +48,20 @@ final class JapaneseWakeEngine {
                 if (file.read() < 0) throw new IllegalStateException("Empty Japanese model: " + name);
             }
         }
+        VoiceStats.model = "日本語辞書";
         JapaneseText.load();
+        OfflineRecognizer recognizer = openRecognizer(assets);
+        try {
+            VoiceStats.vad = "初期化中";
+            return buildWithVad(assets, recognizer);
+        } catch (Exception | Error e) {
+            recognizer.release();
+            throw e;
+        }
+    }
+
+    static OfflineRecognizer openRecognizer(AssetManager assets) {
+        VoiceStats.model = "Moonshine JNI 読込中";
         OfflineMoonshineModelConfig moonshine = new OfflineMoonshineModelConfig();
         moonshine.setEncoder(DIR + "/encoder_model.ort");
         moonshine.setMergedDecoder(DIR + "/decoder_model_merged.ort");
@@ -59,28 +73,28 @@ final class JapaneseWakeEngine {
         OfflineRecognizerConfig config = new OfflineRecognizerConfig();
         config.setModelConfig(model);
         OfflineRecognizer recognizer = new OfflineRecognizer(assets, config);
-        boolean ready = false;
-        try {
-            SileroVadModelConfig silero = new SileroVadModelConfig();
-            silero.setModel(DIR + "/silero_vad.onnx");
-            silero.setThreshold(0.5f);
-            silero.setMinSilenceDuration(0.4f);
-            silero.setMinSpeechDuration(0.25f);
-            silero.setMaxSpeechDuration(MAX_SPEECH_SECONDS);
-            silero.setWindowSize(WINDOW);
-            VadModelConfig vadConfig = new VadModelConfig();
-            vadConfig.setSileroVadModelConfig(silero);
-            vadConfig.setSampleRate(SAMPLE_RATE);
-            vadConfig.setNumThreads(1);
-            Vad vad = new Vad(assets, vadConfig);
-            JapaneseWakeEngine engine = new JapaneseWakeEngine(vad, recognizer,
-                    Executors.newSingleThreadExecutor(r -> new Thread(r, "japanese-asr")));
-            ready = true;
-            L.i("JA_MODEL_READY model=moonshine-tiny-ja-2026-02-27");
-            return engine;
-        } finally {
-            if (!ready) recognizer.release();
-        }
+        VoiceStats.model = "Moonshine 準備完了";
+        return recognizer;
+    }
+
+    private static JapaneseWakeEngine buildWithVad(AssetManager assets, OfflineRecognizer recognizer) {
+        SileroVadModelConfig silero = new SileroVadModelConfig();
+        silero.setModel(DIR + "/silero_vad.onnx");
+        silero.setThreshold(0.5f);
+        silero.setMinSilenceDuration(0.4f);
+        silero.setMinSpeechDuration(0.25f);
+        silero.setMaxSpeechDuration(MAX_SPEECH_SECONDS);
+        silero.setWindowSize(WINDOW);
+        VadModelConfig vadConfig = new VadModelConfig();
+        vadConfig.setSileroVadModelConfig(silero);
+        vadConfig.setSampleRate(SAMPLE_RATE);
+        vadConfig.setNumThreads(1);
+        Vad vad = new Vad(assets, vadConfig);
+        JapaneseWakeEngine engine = new JapaneseWakeEngine(vad, recognizer,
+                Executors.newSingleThreadExecutor(r -> new Thread(r, "japanese-asr")));
+        VoiceStats.vad = "待機";
+        L.i("JA_MODEL_READY model=moonshine-tiny-ja-2026-02-27");
+        return engine;
     }
 
     JapaneseWakeEngine(Vad vad, OfflineRecognizer recognizer, ExecutorService worker) {
@@ -121,9 +135,11 @@ final class JapaneseWakeEngine {
             if (windowLength < WINDOW) continue;
             windowLength = 0;
             vad.acceptWaveform(window);
+            if (VoiceStats.visible) VoiceStats.vad = vad.isSpeechDetected() ? "発話中" : "待機";
             while (!vad.empty()) {
                 float[] speech = vad.front().getSamples();
                 vad.pop();
+                VoiceStats.segments++;
                 if (speech.length < SAMPLE_RATE / 4 || speech.length > SAMPLE_RATE * 9) continue;
                 if (pending == null) submit(speech);
                 else {
@@ -153,6 +169,7 @@ final class JapaneseWakeEngine {
                         + " decodeMs=" + (System.nanoTime() - started) / 1_000_000L
                         + " matched=" + matched);
                 // On screen only, when the user turned it on (memory, last 10); see HeardLog.
+                VoiceStats.decoded(transcript, (System.nanoTime() - started) / 1_000_000L, matched);
                 HeardLog.add(transcript, matched);
                 // Do not write transcriptions of ambient conversations to the event log.
                 return matched ? expectedPhrase : null;

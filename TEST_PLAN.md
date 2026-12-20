@@ -1,3 +1,16 @@
+# v0.2 スマホだけで行う音声診断（全項目未確認）
+
+旧版と署名が異なるため、設定を控えて NeeChappy v0.1 だけ削除後に導入する。公式 ChatGPT は残す。画面を点灯し、通話や録音中の他アプリを終了。ホームで日本語と「ねえチャッピー」を確認し「音声診断・個別テスト」を開く。A〜E の前に通常待機を停止する。権限許可後はボタンを再度押す。個別テスト中は画面を離れない。
+
+1. A で5秒話す。PCM が80000まで進むか、声に合わせてメーターが動くか、最大値と OS 消音の有無を記録。0なら権限や初期化、数だけ増えて常に −100 dBFS なら無音入力を調べる。
+2. B はメディア音量を小さくして録音し、5秒後に自分の声が聞こえるか確認。音が出ない場合は Bluetooth 等の出力先も確認。
+3. C は「今日は晴れです」等の日本語を録音。文字と認識時間を記録。空の結果と例外を区別する。
+4. D は「ねえ、チャッピー」だけを発声。表示文と判定を確認。別の言葉でも試し誤検出を記録。ChatGPT は開かない。
+5. E は公式アプリの音声画面が開くか確認。通常のチャット画面だけなら失敗。会話を終了して診断に戻る。
+6. F は重ねて表示を許可し、ホームのテストモードをオフにして開始。FGS true、KWS_LISTENING、モデル準備完了後に呼びかけて1秒以上黙る。VAD 区間数、認識時間、判定、検出・採用回数、公式アプリ表示、終了後の再待機を確認。前面とホームで比較し、最後に停止する。
+
+各段階で「診断ログをコピー」を押し端末のメモへ貼る。認識文は含まれないため必要な箇所だけ手書きで追記する。表示の「処理終了」は成功判定を意味しない。最後のエラーは前の試験から残る場合がある。
+
 # OPPO A5 2020 実機試験
 
 全項目未実施。APK 検証済みかつ実機インストール承認後に実施。公式 ChatGPT にログインし単独で日本語ボイスが使えることを確認。端末が複数の場合は adb -s SERIAL を使用。
@@ -7,8 +20,8 @@ adb devices -l
 adb shell getprop ro.product.model
 adb shell getprop ro.build.version.sdk
 adb shell getprop ro.product.cpu.abilist
-sha256sum -c NeeChappy-Android10-arm64-v0.1.apk.sha256
-adb install -r NeeChappy-Android10-arm64-v0.1.apk
+sha256sum -c NeeChappy-Android10-arm64-v0.2.apk.sha256
+adb install -r NeeChappy-Android10-arm64-v0.2.apk
 adb shell am start -n io.github.poolavii.neechappy/com.desmond.gptwake.MainActivity
 ```
 

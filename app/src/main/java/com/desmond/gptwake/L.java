@@ -1,3 +1,4 @@
+// Modified for on-device voice diagnostics v0.2.
 package com.desmond.gptwake;
 
 import android.util.Log;
@@ -13,6 +14,7 @@ public final class L {
     }
 
     public static synchronized void e(String m, Throwable t) {
+        VoiceStats.failure(m, t);
         Log.e(TAG, m, t);
         push("E " + m + " :: " + (t == null ? "null" : t.toString()));
     }

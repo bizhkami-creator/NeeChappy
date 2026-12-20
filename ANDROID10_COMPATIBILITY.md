@@ -1,6 +1,6 @@
-# NeeChappy Android 10 対応試作 0.1
+# NeeChappy Android 10 対応試作 0.2
 
-bizhkami-creator/NeeChappy の android10-compat ブランチ。元の main は c43b548。変更対象5ファイルは変更前に v1.0.0 と照合。実機未検証。ビルドの成否は GitHub Actions で確認してください。
+bizhkami-creator/NeeChappy の android10-compat ブランチ。元の main は c43b548。初版の変更対象5ファイルは変更前に v1.0.0 と照合。診断版は 5b289fe を基準に作成。実機未検証。ビルドの成否は GitHub Actions で確認してください。
 
 ## 判定
 
@@ -32,7 +32,7 @@ set -euo pipefail
 test ! -e debug.keystore
 export ANDROID_USER_HOME="$(mktemp -d)"
 bash gradlew --no-daemon :app:lintDebug :app:testDebugUnitTest :app:assembleDebug 2>&1 | tee build.log
-apk=NeeChappy-Android10-arm64-v0.1.apk
+apk=NeeChappy-Android10-arm64-v0.2.apk
 cp app/build/outputs/apk/debug/app-debug.apk "$apk"
 bt="$ANDROID_HOME/build-tools/37.0.0"
 "$bt/aapt" dump badging "$apk" | tee badging.txt

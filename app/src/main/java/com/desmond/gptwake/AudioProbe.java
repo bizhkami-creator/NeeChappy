@@ -1,3 +1,4 @@
+// Modified for on-device voice diagnostics v0.2.
 package com.desmond.gptwake;
 
 import android.media.AudioFormat;
@@ -164,6 +165,7 @@ public final class AudioProbe {
             }
 
             if (!RUNNING.get()) return;
+            VoiceStats.capture = "初期化済み";
             ar.startRecording();
             int rs = ar.getRecordingState();
             L.i("AUDIO_STARTRECORDING who=" + who + " recordingState="
@@ -175,6 +177,7 @@ public final class AudioProbe {
             }
             L.i("DIRECT_AUDIORECORD_OK who=" + who);
 
+            VoiceStats.capture = "録音中 " + ar.getSampleRate() + " Hz / mono PCM16";
             double rms = 0;
             while (RUNNING.get()) {
                 int want = FRAME_SAMPLES - accLen;
@@ -201,6 +204,13 @@ public final class AudioProbe {
                 }
                 rms = Math.sqrt(sq / FRAME_SAMPLES);
                 lastRms = rms;
+                VoiceStats.frame(rms, FRAME_SAMPLES);
+                if (VoiceStats.visible && frames % 5 == 1) {
+                    try {
+                        android.media.AudioRecordingConfiguration cfg = ar.getActiveRecordingConfiguration();
+                        if (cfg != null && cfg.isClientSilenced()) VoiceStats.silenced = true;
+                    } catch (RuntimeException ignored) { /* Diagnostics must not stop capture. */ }
+                }
 
                 if (!firstFrameSent) {
                     firstFrameSent = true;
@@ -310,6 +320,7 @@ public final class AudioProbe {
             RECORDING.set(false);
             lastRms = 0;
             L.i("AUDIO_LOOP_EXIT who=" + who);
+            VoiceStats.capture = failed ? lastResult : "停止";
             if (failed && captureListener != null) captureListener.onCaptureError(lastResult);
         }
     }

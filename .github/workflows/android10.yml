@@ -3,15 +3,13 @@ on:
   push:
     branches: [android10-compat]
     paths:
-      - '.github/workflows/android10.yml'
-      - 'app/**'
-      - 'gradle/**'
-      - 'tools/fetch-japanese-deps.sh'
+      - 'app/build.gradle.kts'
+      - 'diagnostics-build.txt'
   workflow_dispatch:
 permissions:
   contents: read
 env:
-  APK: NeeChappy-Android10-arm64-v0.1.apk
+  APK: NeeChappy-Android10-arm64-v0.2.apk
 jobs:
   build:
     if: github.repository == 'bizhkami-creator/NeeChappy' && github.ref == 'refs/heads/android10-compat'
@@ -45,6 +43,7 @@ jobs:
           "$bt/aapt" dump badging "$APK" > badging.txt
           "$bt/aapt" dump permissions "$APK" | tee permissions.txt
           grep -F "package: name='io.github.poolavii.neechappy'" badging.txt
+          grep -F "versionCode='2' versionName='0.2'" badging.txt
           grep -Fx "sdkVersion:'29'" badging.txt
           grep -Fx "targetSdkVersion:'36'" badging.txt
           grep -Fx "native-code: 'arm64-v8a'" badging.txt
@@ -57,7 +56,7 @@ jobs:
           sums="$PWD/app/src/main/assets/ja/SHA256SUMS"
           unzip -q "$APK" 'assets/ja/*' -d "$RUNNER_TEMP/verify"
           (cd "$RUNNER_TEMP/verify/assets/ja" && sha256sum -c "$sums")
-          sha256sum "$APK" | tee  "$APK.sha256"
+          sha256sum "$APK" | tee "$APK.sha256"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -89,4 +88,4 @@ jobs:
         run: |
           set -eu
           sha256sum "$APK" | cmp - "$APK.sha256"
-          gh release create v0.1 "$APK" "$APK.sha256" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'NeeChappy Android 10 ARM64 v0.1' --notes '非公式テスト版。実機未検証。ビルドごとにテスト署名が変わります。既存版との上書き不可。原作 poola-vii/NeeChappy、suddenBook/GPTWake。Powered by Moonshine AI. ライセンスはソースの NOTICE と third_party を参照。'
+          gh release create v0.2 "$APK" "$APK.sha256" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'NeeChappy Android 10 ARM64 v0.2' --notes '非公式音声診断版。実機未検証。v0.1 は設定を控えてからアンインストールしてください。ビルドごとにテスト署名が変わります。既存版との上書き不可。原作 poola-vii/NeeChappy、suddenBook/GPTWake。Powered by Moonshine AI. ライセンスはソースの NOTICE と third_party を参照。'

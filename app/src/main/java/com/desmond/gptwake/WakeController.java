@@ -1,3 +1,4 @@
+// Modified for on-device voice diagnostics v0.2.
 // Modified for Android 10 compatibility (API 29).
 // Modified for NeeChappy by poola-vii, 2026. Original: GPTWake by Huixiaqing Liu (Apache-2.0). See NOTICE.
 package com.desmond.gptwake;
@@ -77,6 +78,7 @@ public final class WakeController implements AudioProbe.WakeListener, AudioState
     public void start() {
         if (!started.compareAndSet(false, true)) return;
         post(() -> {
+            VoiceStats.reset();
             set(State.STARTING);
             AudioStateMonitor.install(ctx);
             KwsEngine.customKeywordLine = WakeWordStore.keywordLine(ctx);
@@ -121,6 +123,7 @@ public final class WakeController implements AudioProbe.WakeListener, AudioState
                 }, REACQUIRE_CONFIRM_MS);
             }
         } catch (Throwable t) {
+            VoiceStats.model += " / 初期化失敗";
             fail("KWS_MODEL_LOAD_FAIL", t);
         }
     }
@@ -457,6 +460,7 @@ public final class WakeController implements AudioProbe.WakeListener, AudioState
 
     public void stop() {
         if (!stopped.compareAndSet(false, true)) return;
+        VoiceStats.shuttingDown = true;
         exec.execute(() -> {
             try {
                 AudioProbe.setFeeding(false);
@@ -464,7 +468,10 @@ public final class WakeController implements AudioProbe.WakeListener, AudioState
                 AudioProbe.bind(null, null);
                 AudioStateMonitor.clearListener(this);
                 kws.release();
+                VoiceStats.model = "解放済み";
+                VoiceStats.vad = "停止";
             } finally {
+                VoiceStats.shuttingDown = false;
                 set(State.STOPPED);
             }
         });
