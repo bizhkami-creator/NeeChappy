@@ -1,3 +1,4 @@
+// Modified for Android 10 compatibility (API 29).
 package com.desmond.gptwake;
 
 import android.content.Context;
@@ -78,13 +79,15 @@ public final class AudioStateMonitor {
             LAST_MODE.set(am.getMode());
             L.i("AUDIO_MODE_INITIAL=" + modeName(LAST_MODE.get()));
 
-            am.addOnModeChangedListener(Executors.newSingleThreadExecutor(), mode -> {
-                LAST_MODE.set(mode);
-                L.i("AUDIO_MODE_CHANGED=" + modeName(mode)
-                        + " voiceConfirmed=" + isVoiceConfirmed());
-                dumpConfigs("modeChange");
-                notifyListener("modeChange");
-            });
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                am.addOnModeChangedListener(Executors.newSingleThreadExecutor(), mode -> {
+                    LAST_MODE.set(mode);
+                    L.i("AUDIO_MODE_CHANGED=" + modeName(mode)
+                            + " voiceConfirmed=" + isVoiceConfirmed());
+                    dumpConfigs("modeChange");
+                    notifyListener("modeChange");
+                });
+            }
 
             am.registerAudioRecordingCallback(
                     new AudioManager.AudioRecordingCallback() {
