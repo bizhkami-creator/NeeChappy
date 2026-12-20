@@ -30,7 +30,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          sdkmanager 'platforms;android-37.0' 'build-tools;37.0.0'
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-37.0' 'build-tools;37.0.0'
           test ! -e debug.keystore
           test -s app/src/main/assets/ja/LICENSE
           test -s app/src/main/assets/ja/Notice.txt
@@ -57,7 +57,7 @@ jobs:
           sums="$PWD/app/src/main/assets/ja/SHA256SUMS"
           unzip -q "$APK" 'assets/ja/*' -d "$RUNNER_TEMP/verify"
           (cd "$RUNNER_TEMP/verify/assets/ja" && sha256sum -c "$sums")
-          sha256sum "$APK" > "$APK.sha256"
+          sha256sum "$APK" | tee  "$APK.sha256"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
