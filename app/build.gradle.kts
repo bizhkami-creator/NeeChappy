@@ -1,3 +1,4 @@
+// Modified for Android 10 compatibility (API 29).
 // Modified for NeeChappy by poola-vii, 2026. Original: GPTWake by Huixiaqing Liu (Apache-2.0). See NOTICE.
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
@@ -45,7 +46,7 @@ android {
         // NeeChappy's own ID, so it installs next to GPTWake. Never change it: Android installs an
         // update only over the same ID and signing key.
         applicationId = "io.github.poolavii.neechappy"
-        minSdk = 32
+        minSdk = 29
         targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
