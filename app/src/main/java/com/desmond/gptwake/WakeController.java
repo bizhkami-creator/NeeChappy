@@ -1,3 +1,4 @@
+// Modified for Android 10 compatibility (API 29).
 // Modified for NeeChappy by poola-vii, 2026. Original: GPTWake by Huixiaqing Liu (Apache-2.0). See NOTICE.
 package com.desmond.gptwake;
 
@@ -83,6 +84,9 @@ public final class WakeController implements AudioProbe.WakeListener, AudioState
             HeardLog.setEnabled(Prefs.heardLog(ctx));
             L.i("WAKEWORD phrase=" + WakeWordStore.phrase(ctx));
             AudioStateMonitor.setListener(this);
+            if (android.os.Build.VERSION.SDK_INT < 31) {
+                watchLegacyMode(AudioStateMonitor.mode());
+            }
             AudioProbe.bind(kws, this);
             AudioProbe.setFeeding(false);   // capture first, feed after the model is ready
             boolean captureDeferred = hasCommunication();
@@ -351,6 +355,16 @@ public final class WakeController implements AudioProbe.WakeListener, AudioState
         L.i("VOICE_CONFIRMED latencyMs=" + (SystemClock.elapsedRealtime() - launchStartedAt));
         set(State.VOICE_ACTIVE);
         voiceEndCandidateSince = 0;
+    }
+
+    // API 29/30 can change mode after the final recording callback. Use the
+    // controller scheduler so stop() also terminates this check.
+    private void watchLegacyMode(int previous) {
+        later(() -> {
+            int current = AudioStateMonitor.mode();
+            if (current != previous) onAudioStateChanged("modeChange");
+            watchLegacyMode(current);
+        }, 1000);
     }
 
     // ---------------- audio state callbacks ----------------
