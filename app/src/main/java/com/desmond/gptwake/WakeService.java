@@ -1,3 +1,4 @@
+// Modified for Android 10 compatibility (API 29).
 package com.desmond.gptwake;
 
 import android.app.Notification;
@@ -76,8 +77,19 @@ public class WakeService extends Service {
         if (!FOREGROUND.get()) {
             try {
                 ensureChannel();
-                startForeground(ID, buildNotification(),
-                        ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);
+                if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO)
+                        != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    Prefs.setListeningEnabled(this, false);
+                    if (ack != null) ack.send(1, null);
+                    stopSelf();
+                    return START_NOT_STICKY;
+                }
+                if (android.os.Build.VERSION.SDK_INT >= 30) {
+                    startForeground(ID, buildNotification(),
+                            ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE);
+                } else {
+                    startForeground(ID, buildNotification());
+                }
                 FOREGROUND.set(true);
                 Prefs.setListeningEnabled(this, true);
                 L.i("MIC_FGS_START_OK");
